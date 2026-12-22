@@ -13,7 +13,15 @@ FROM toolchain AS build
 WORKDIR /build
 COPY .mvn .mvn
 COPY mvnw pom.xml ./
-RUN sh ./mvnw -B -ntp dependency:go-offline
+# Maven Central occasionally refuses a download (seen as "wget: Failed to fetch" in CI), so retry
+# with a growing pause instead of failing the whole image build. The wrapper still checks the
+# pinned SHA-256 of the Maven distribution on every attempt.
+RUN for attempt in 1 2 3 4; do \
+      sh ./mvnw -B -ntp dependency:go-offline && exit 0; \
+      echo "Maven download failed (attempt $attempt of 4); retrying in $((attempt * 15)) s" >&2; \
+      sleep $((attempt * 15)); \
+    done; \
+    exit 1
 COPY src src
 # Tests need Docker (Testcontainers) and run separately via scripts/test-backend.ps1.
 RUN sh ./mvnw -B -ntp package -DskipTests && cp target/apisentinel-backend-*.jar /build/app.jar
