@@ -1,6 +1,8 @@
 # Normalize line endings so Windows checkouts behave the same as CI.
 * text=auto eol=lf
-*.cmd text eol=crlf
-*.bat text eol=crlf
+# Windows scripts are stored exactly as written (CRLF), with no conversion. Tools such as the Maven
+# Wrapper updater write them with CRLF, so converting would make them look modified after checkout.
+*.cmd -text
+*.bat -text
 *.png binary
 *.jpg binary
