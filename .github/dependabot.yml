@@ -16,6 +16,11 @@ updates:
     directory: /frontend
     schedule:
       interval: weekly
+    ignore:
+      # jsdom 31.3.x breaks Vitest 5.1.2 ("Vitest cannot read the bytes of a jsdom Blob"), which fails
+      # the multipart upload tests. Stay on 31.2.x until a Vitest release fixes it, then remove this.
+      - dependency-name: jsdom
+        versions: ["31.3.x"]
     groups:
       npm-minor-and-patch:
         update-types: [minor, patch]
