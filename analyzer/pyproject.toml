@@ -7,7 +7,7 @@ requires-python = ">=3.12"
 license = "MIT"
 dependencies = [
     "PyYAML==6.0.4",
-    "fastapi==0.168.3",
+    "fastapi==0.168.4",
     "jsonschema==4.26.0",
     "openapi-spec-validator==0.9.0",
     "pydantic==2.14.4",
